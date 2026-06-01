@@ -1,0 +1,10 @@
+fastdtw==0.3.4
+langchain-core==1.4.0
+langchain-openai==1.2.2
+langgraph==1.2.2
+numpy==2.4.6
+openai==2.38.0
+pymilvus==2.6.12
+python-dotenv==1.2.2
+sentence-transformers==5.4.1
+tavily-python==0.7.23

@@ -17,7 +17,7 @@ class MilvusRAGRetriever:
         host: str = "localhost",
         port: str = "19530",
         data_path: str = "./ragdb",
-        model_path: str = None   # ✅ 改这里
+        model_path: str = None
     ):
 
         self.dim = dim
@@ -45,10 +45,10 @@ class MilvusRAGRetriever:
         # ⚠️ 必须先 load 才能读 num_entities
         self.collection.load()
 
-        # ✅ 只在空库时建库
-        # if self.collection.num_entities == 0:
-        #     print("[RAG] empty collection, building index...")
-        #     self.build_index()
+        ✅ 只在空库时建库,建库完毕后注释
+        if self.collection.num_entities == 0:
+            print("[RAG] empty collection, building index...")
+            self.build_index()
 
     # ================== Collection ==================
     def _init_collection(self):

@@ -1,3 +1,5 @@
+[English](./README_EN.md) | 简体中文
+
 # Gym_Agent
 
 本项目是一个基于 LangGraph 图编排框架构建的多任务 LLM 智能体系统。
@@ -38,11 +40,11 @@ EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
 
 请将双引号中的内容替换为自己的配置：
 
-| 变量 | 说明 |
-|--------|--------|
-| `LLM_API_KEY` | 大模型 API Key |
-| `LLM_MODEL_ID` | 模型名称或模型 ID |
-| `LLM_BASE_URL` | 模型接口地址 |
+| 变量               | 说明                |
+| ---------------- | ----------------- |
+| `LLM_API_KEY`    | 大模型 API Key       |
+| `LLM_MODEL_ID`   | 模型名称或模型 ID        |
+| `LLM_BASE_URL`   | 模型接口地址            |
 | `TAVILY_API_KEY` | Tavily 搜索 API Key |
 
 示例：
@@ -121,4 +123,66 @@ Gym_Agent/
 │   └── ...
 ├── README.md
 └── .gitignore
+```
+
+---
+
+# 📚 首次构建知识库
+
+首次使用 RAG 功能时，需要先构建向量知识库。
+
+在 `milvus_retriever.py` 中取消以下代码注释：
+
+```python
+if self.collection.num_entities == 0:
+    print("[RAG] empty collection, building index...")
+    self.build_index()
+```
+
+启动项目并完成建库后，再将该代码重新注释即可。
+
+---
+
+# 🍱 MCP 配置
+
+本项目使用本地 MCP Server，因此需要先安装 Node.js 环境。
+
+安装完成后，可通过以下命令验证：
+
+```bash
+node -v
+npm -v
+```
+
+项目通过以下方式启动 MCP Server：
+
+```python
+SimpleMCPClient("npx -y howtocook-mcp")
+```
+
+首次运行时，`npx` 会自动下载所需 MCP 服务，无需额外配置。
+
+🙏 致谢
+
+本项目的饮食推荐功能基于以下开源项目：
+
+- @worryzyy/howtocook-mcp：提供 MCP（Model Context Protocol）服务实现
+- Anduin2017/HowToCook：提供菜谱与膳食规划数据来源
+
+感谢原作者的开源贡献。
+
+---
+
+# 🚀 启动项目
+
+安装依赖：
+
+```bash
+pip install -r requirements.txt
+```
+
+运行项目：
+
+```bash
+python main.py
 ```
